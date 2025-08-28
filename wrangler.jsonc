@@ -1,0 +1,6 @@
+{
+  // Rename to the Wrangler Worker you wish to deploy to.
+  "name": "pond-chat-expire",
+  "main": "./src/server.js",
+  "compatibility_date": "2025-08-26"
+}
