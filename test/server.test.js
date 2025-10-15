@@ -1,20 +1,17 @@
-import { assert, expect } from "chai";
-import sinon from 'sinon';
-import {InteractionType, InteractionResponseType } from 'discord-interactions';
-import { EXPIRE_CHANNEL, EXPIRE_COMMNAD, EXPIRE_DATE } from '../src/commands.js';
-import server from '../src/server.js'
+import { expect } from "chai";
+import sinon from "sinon";
+import { InteractionType, InteractionResponseType } from "discord-interactions";
+// Pending imports for future tests.
+/*import {
+  // EXPIRE_CHANNEL,
+  // EXPIRE_COMMNAD,
+  // EXPIRE_DATE,
+} from "../src/commands.js"; */
+import server from "../src/server.js";
 
-describe("Array", function () {
-  describe("#indexOf()", function () {
-    it("should return -1 when the value is not present", function () {
-      expect([1, 2, 3].indexOf(4)).to.equal(-1);
-    });
-  });
-});
-
-describe("Server", () => {
-  describe("GET /", () => {
-    it("should return a greeting message with the Discord app ID", async () => {
+describe("Server", function () {
+  describe("GET /", function () {
+    it("should return a greeting message with the Discord app ID", async function ()  {
       const request = {
         method: "GET",
         url: new URL("/", "http://discordo.exmaple"),
@@ -27,18 +24,18 @@ describe("Server", () => {
     });
   });
 
-  describe("POST /", () => {
+  describe("POST /", function () {
     let verifyDiscordRequestStub;
 
-    beforeEach(() => {
+    beforeEach(function () {
       verifyDiscordRequestStub = sinon.stub(server, "verifyDiscordRequest");
     });
 
-    afterEach(() => {
+    afterEach(function () {
       verifyDiscordRequestStub.restore();
     });
 
-    it("should handle a PING interaction", async () => {
+    it("should handle a PING interaction", async function () {
       const interaction = {
         type: InteractionType.PING,
       };
@@ -60,25 +57,16 @@ describe("Server", () => {
       expect(body.type).to.equal(InteractionResponseType.PONG);
     });
 
-    it("should handle an EXPIRE_CHANNEL command interaction", async () => {
-      const interaction = {
-        type: InteractionType.APPLICATION_COMMAND,
-        data: {
-          name: EXPIRE_CHANNEL.name,
-        },
-      };
-
-      const request = {
-        method: "POST",
-        url: new URL("/", "http://discordo.example"),
-      };
-
-      const env = {};
-
-      verifyDiscordRequestStub.resolves({
-        isValid: true,
-        interaction: interaction,
-      });
+    describe("EXPIRE_CHANNEL", function () {
+      it("should return a messsage about the EXPIRE_COMMAND coming soon");
+    });
+    describe("EXPIRE_DATE", function () {
+      it("should return a message about the EXPIRE_DATE coming soon.");
+    });
+    describe("EXPIRE_COMMAND", function () {
+      it(
+        "should return a confirmation when EXPIRE_COMMAND command interaction, indicating X messages pending deletion",
+      );
     });
   });
 });
