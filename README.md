@@ -5,6 +5,8 @@ channel that are older than a specific number of days.
 This is useful on servers that have been around for a while and might have channels that
 have accumulated sensitive information from users that you don't want searchable.
 
+Derived from the [Discord Cloudflare Sample App](https://github.com/discord/cloudflare-sample-app)
+
 ## Resources Used
 - [Discord Interactions API](https://discord.com/developers/docs/interactions/receiving-and-responding)
 - [Cloudflare Workers](https://workers.cloudflare.com/) for hosting
